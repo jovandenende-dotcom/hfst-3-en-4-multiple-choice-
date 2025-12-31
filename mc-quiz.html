@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiple Choice Quiz – Aardrijkskunde</title>
+<style>
+body{font-family:Arial;background:#f2f4f8;padding:20px}
+.card{background:#fff;max-width:800px;margin:auto;padding:20px;border-radius:12px}
+button{width:100%;padding:12px;margin:6px 0;font-size:16px}
+.score{font-weight:bold;margin-top:15px}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h2 id="question"></h2>
+<div id="options"></div>
+<button onclick="next()">Next</button>
+<p id="feedback"></p>
+<p class="score" id="score"></p>
+</div>
+
+<script>
+const terms=[
+["Actor","Persoon, bedrijf of organisatie die invloed heeft op en belang heeft bij een proces."],
+["Hazard management","Maatregelen om schade bij natuurrampen te verminderen of te voorkomen."],
+["Hurricane","Amerikaanse benaming voor een orkaan met minimaal windkracht 12."],
+["Meanderen","Het kronkelen van een rivier door erosie in de buitenbocht en afzetting in de binnenbocht."],
+["Natuurlijk gevaar","Gevaar bepaald door fysische omstandigheden van de omgeving."],
+["Natuurramp","Ramp door natuurgeweld met veel slachtoffers en grote schade."],
+["Risicoperceptie","De inschatting die mensen maken van mogelijk gevaar."],
+["Schaal van Saffir-Simpson","Schaal die de windkracht van een orkaan aangeeft."],
+["Seismoloog","Wetenschapper die aardbevingen bestudeert."],
+["Atmosfeer","Gaslaag rondom de aarde."],
+["Hydrosfeer","Al het water op aarde."],
+["Biosfeer","Al het leven op aarde."],
+["Geofactoren","Natuurlijke factoren die het landschap bepalen."],
+["Albedo","Weerkaatsing van zonnestraling door het aardoppervlak."],
+["Wind","Verplaatsing van lucht van hoge naar lage luchtdruk."],
+["Corioliseffect","Afbuiging van wind door de draaiing van de aarde."],
+["Zeestroom","Verplaatsing van warm of koud zeewater."],
+["Versterkt broeikaseffect","Toename van broeikasgassen door menselijk handelen."],
+["Zeespiegelstijging","Toename van de hoogte van de zeespiegel."]
+];
+
+let i=0,score=0;
+
+function load(){
+  document.getElementById("feedback").textContent="";
+  const t=terms[i];
+  document.getElementById("question").textContent=Math.random()<0.5?t[0]:t[1];
+  const opts=[t[0],t[1]];
+  while(opts.length<4){
+    const r=terms[Math.floor(Math.random()*terms.length)][0];
+    if(!opts.includes(r)) opts.push(r);
+  }
+  opts.sort(()=>Math.random()-0.5);
+  const o=document.getElementById("options");
+  o.innerHTML="";
+  opts.forEach(x=>{
+    const b=document.createElement("button");
+    b.textContent=x;
+    b.onclick=()=>check(x,t);
+    o.appendChild(b);
+  });
+}
+
+function check(x,t){
+  if(x===t[0]||x===t[1]){
+    score++;
+    document.getElementById("feedback").textContent="✅ Correct";
+  } else {
+    document.getElementById("feedback").textContent="❌ Correct: "+t[0];
+  }
+  document.getElementById("score").textContent=`Score: ${score}/${i+1}`;
+}
+
+function next(){
+  i++;
+  if(i<terms.length) load();
+  else document.body.innerHTML=`<h1>Klaar!</h1><p>Score: ${score}/${terms.length}</p>`;
+}
+
+load();
+</script>
+</body>
+</html>
